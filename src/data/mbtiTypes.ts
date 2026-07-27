@@ -6,7 +6,6 @@ export interface MbtiType {
   strengths: string[]
   weaknesses: string[]
   recommendedJobs: string[]
-  accentColor: string
 }
 
 export const mbtiTypes: Record<string, MbtiType> = {
@@ -19,7 +18,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['책임감이 강하다', '계획을 꼼꼼하게 세운다', '약속을 반드시 지킨다', '위기 상황에도 침착하다'],
     weaknesses: ['변화에 적응이 느리다', '융통성이 부족할 때가 있다', '감정 표현에 서툴다'],
     recommendedJobs: ['회계사', '공무원', '법무 담당자', '품질관리 전문가', '은행원'],
-    accentColor: '#4B5D67',
   },
   ISFJ: {
     code: 'ISFJ',
@@ -30,7 +28,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['배려심이 깊다', '책임감이 강하다', '인내심이 많다', '세심하게 관찰한다'],
     weaknesses: ['자기 주장을 잘 못한다', '거절을 어려워한다', '과로해도 티를 안 낸다'],
     recommendedJobs: ['간호사', '사회복지사', '초등교사', '인사담당자', '상담사'],
-    accentColor: '#6FA8DC',
   },
   INFJ: {
     code: 'INFJ',
@@ -41,7 +38,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['통찰력이 뛰어나다', '공감 능력이 좋다', '신념이 확고하다', '창의적으로 문제를 푼다'],
     weaknesses: ['완벽주의 성향이 있다', '혼자 고민을 떠안는다', '번아웃에 취약하다'],
     recommendedJobs: ['상담심리사', '작가', '교사', '인권활동가', 'HR 컨설턴트'],
-    accentColor: '#3F8F7A',
   },
   INTJ: {
     code: 'INTJ',
@@ -52,7 +48,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['전략적 사고에 강하다', '독립적이고 결단력 있다', '높은 기준으로 완성도를 추구한다', '문제의 본질을 빠르게 파악한다'],
     weaknesses: ['타인의 감정에 둔감할 수 있다', '고집이 세다는 말을 듣는다', '비효율적인 상황을 못 참는다'],
     recommendedJobs: ['전략기획자', '데이터 과학자', '엔지니어', '경영 컨설턴트', '연구원'],
-    accentColor: '#4C3FB0',
   },
   ISTP: {
     code: 'ISTP',
@@ -63,7 +58,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['침착하고 냉철하다', '손재주와 응용력이 좋다', '위기 대처 능력이 뛰어나다', '실용적으로 판단한다'],
     weaknesses: ['감정 표현에 무뚝뚝하다', '장기 계획을 세우는 데 약하다', '혼자 있는 걸 지나치게 선호한다'],
     recommendedJobs: ['엔지니어', '정비기술자', '파일럿', '응급구조사', '프로그래머'],
-    accentColor: '#557A46',
   },
   ISFP: {
     code: 'ISFP',
@@ -74,7 +68,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['섬세한 감수성을 지녔다', '타인을 있는 그대로 존중한다', '유연하고 개방적이다', '미적 감각이 뛰어나다'],
     weaknesses: ['갈등 상황을 회피한다', '계획성이 부족할 때가 있다', '비판에 쉽게 상처받는다'],
     recommendedJobs: ['디자이너', '사진작가', '플로리스트', '일러스트레이터', '뮤지션'],
-    accentColor: '#B57EDC',
   },
   INFP: {
     code: 'INFP',
@@ -85,7 +78,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['상상력이 풍부하다', '공감 능력이 뛰어나다', '가치관에 진심이다', '타인의 개성을 존중한다'],
     weaknesses: ['현실적인 부분을 놓칠 때가 있다', '비판에 예민하다', '결정을 미루는 편이다'],
     recommendedJobs: ['작가', '상담사', '디자이너', '사회운동가', '콘텐츠 기획자'],
-    accentColor: '#7C6FF0',
   },
   INTP: {
     code: 'INTP',
@@ -96,7 +88,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['분석적이고 논리적이다', '호기심이 왕성하다', '독창적인 아이디어를 낸다', '객관적으로 판단한다'],
     weaknesses: ['실행력이 부족할 때가 있다', '감정 교류에 서툴다', '일상적인 일을 지루해한다'],
     recommendedJobs: ['연구원', '소프트웨어 개발자', '데이터 분석가', '철학자', '전략기획자'],
-    accentColor: '#2F6FBB',
   },
   ESTP: {
     code: 'ESTP',
@@ -107,7 +98,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['순발력과 적응력이 뛰어나다', '실전 감각이 좋다', '사교적이고 대담하다', '위기 상황에 강하다'],
     weaknesses: ['충동적으로 결정할 때가 있다', '장기 계획에 소홀하다', '세부사항을 놓치기 쉽다'],
     recommendedJobs: ['영업 전문가', '이벤트 기획자', '스포츠 트레이너', '응급구조사', '창업가'],
-    accentColor: '#D64545',
   },
   ESFP: {
     code: 'ESFP',
@@ -118,7 +108,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['사교성이 뛰어나다', '긍정적이고 유쾌하다', '공감 능력이 좋다', '적응력이 빠르다'],
     weaknesses: ['즉흥적이라 계획이 부족하다', '비판을 받으면 쉽게 낙담한다', '집중력을 오래 유지하기 어렵다'],
     recommendedJobs: ['방송인', '이벤트 플래너', '여행 가이드', '판매직', '배우'],
-    accentColor: '#F2C94C',
   },
   ENFP: {
     code: 'ENFP',
@@ -129,7 +118,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['창의적이고 열정적이다', '사람들과 쉽게 친해진다', '긍정적인 에너지를 전파한다', '새로운 아이디어에 개방적이다'],
     weaknesses: ['일을 벌이고 마무리가 약하다', '루틴한 일을 지루해한다', '감정 기복이 있는 편이다'],
     recommendedJobs: ['마케터', '크리에이터', '이벤트 기획자', '상담사', '스타트업 창업가'],
-    accentColor: '#F2A93B',
   },
   ENTP: {
     code: 'ENTP',
@@ -140,7 +128,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['창의적이고 재치 있다', '논리적인 언변이 뛰어나다', '새로운 도전을 즐긴다', '임기응변에 강하다'],
     weaknesses: ['끝맺음이 약할 때가 있다', '논쟁을 즐기다 갈등을 만든다', '루틴한 업무를 답답해한다'],
     recommendedJobs: ['기업가', '변호사', '마케팅 전략가', '컨설턴트', 'PD'],
-    accentColor: '#E08B2E',
   },
   ESTJ: {
     code: 'ESTJ',
@@ -151,7 +138,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['조직력과 추진력이 뛰어나다', '책임감이 강하다', '결단력이 있다', '체계적으로 일한다'],
     weaknesses: ['융통성이 부족할 수 있다', '타인의 감정을 간과하기 쉽다', '완고하다는 평을 듣는다'],
     recommendedJobs: ['경영관리자', '프로젝트 매니저', '군인·경찰', '공무원', '영업관리자'],
-    accentColor: '#8E4B3B',
   },
   ESFJ: {
     code: 'ESFJ',
@@ -162,7 +148,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['친화력이 뛰어나다', '책임감이 강하다', '협동심이 좋다', '배려심이 깊다'],
     weaknesses: ['타인의 평가에 민감하다', '갈등 상황을 힘들어한다', '자기 욕구를 뒤로 미룬다'],
     recommendedJobs: ['인사담당자', '교사', '이벤트 매니저', '간호사', '홍보 담당자'],
-    accentColor: '#E6789A',
   },
   ENFJ: {
     code: 'ENFJ',
@@ -173,7 +158,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['공감 능력과 리더십이 뛰어나다', '타인의 성장을 이끈다', '설득력 있게 소통한다', '책임감이 강하다'],
     weaknesses: ['자신을 잘 돌보지 않는다', '타인의 평가에 예민하다', '이상이 너무 높을 때가 있다'],
     recommendedJobs: ['교사', '코치', '인사담당자', '상담사', '비영리단체 리더'],
-    accentColor: '#E0607C',
   },
   ENTJ: {
     code: 'ENTJ',
@@ -184,7 +168,6 @@ export const mbtiTypes: Record<string, MbtiType> = {
     strengths: ['리더십과 추진력이 뛰어나다', '전략적으로 사고한다', '목표 지향적이다', '결단력이 있다'],
     weaknesses: ['타인의 감정을 간과할 수 있다', '완고하고 지배적으로 보일 수 있다', '여유를 갖기 어려워한다'],
     recommendedJobs: ['경영자', '전략 컨설턴트', '변호사', '정치인', '프로젝트 총괄'],
-    accentColor: '#B0304C',
   },
 }
 

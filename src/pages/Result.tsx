@@ -23,8 +23,8 @@ export default function Result() {
   if (!mbtiType) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
-        <p className="text-lg font-bold text-gray-800">존재하지 않는 유형이에요</p>
-        <Link to="/" className="text-brand-500 underline underline-offset-2">
+        <p className="text-lg font-bold text-ink">존재하지 않는 유형이에요</p>
+        <Link to="/" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
           처음으로 돌아가기
         </Link>
       </div>
@@ -55,7 +55,6 @@ export default function Result() {
           code: mbtiType.code,
           nickname: mbtiType.nickname,
           strengths: mbtiType.strengths,
-          accentColor: mbtiType.accentColor,
           origin: window.location.origin,
         }),
         new Promise((resolve) => setTimeout(resolve, 800)),
@@ -108,88 +107,88 @@ export default function Result() {
 
   return (
     <div className="relative flex flex-1 flex-col pb-28">
-      <div className="flex items-center justify-between px-5 py-4">
+      <div className="flex items-center justify-between border-b border-line px-6 py-4">
         <button
           type="button"
           onClick={handleRestart}
-          aria-label="다시하기"
-          className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+          className="text-sm font-bold text-ink-soft underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink"
         >
-          ↺
+          다시하기
         </button>
         <button
           type="button"
           onClick={() => navigate(`/stats?highlight=${mbtiType.code}`)}
-          aria-label="통계 보기"
-          className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+          className="text-sm font-bold text-ink-soft underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink"
         >
-          📊
+          통계 보기
         </button>
       </div>
 
-      <div className="mx-5 flex flex-col items-center rounded-3xl px-6 py-10 text-center" style={gradientStyle(mbtiType.accentColor)}>
-        <span className="text-5xl" aria-label={`${mbtiType.nickname} 아이콘`} role="img">
-          {mbtiType.emoji}
-        </span>
-        <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-white">{mbtiType.code}</h1>
-        <p className="mt-2 text-xl font-semibold text-white/95">{mbtiType.nickname}</p>
+      <div className="anim-fade-in flex flex-col items-center px-6 pb-10 pt-12 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-ink-soft">Result</p>
+        <h1 className="mt-4 font-serif text-7xl font-black tracking-tight text-ink">{mbtiType.code}</h1>
+        <p className="mt-4 text-xl font-bold text-ink">
+          <span aria-hidden="true">{mbtiType.emoji}</span> {mbtiType.nickname}
+        </p>
       </div>
 
-      <section className="px-6 pt-8">
-        <h2 className="mb-2 text-base font-bold text-gray-900">이런 사람이에요</h2>
-        <p className="text-[15px] leading-relaxed text-gray-600">{mbtiType.description}</p>
+      <section className="border-t border-line px-6 pt-8">
+        <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">이런 사람이에요</h2>
+        <p className="text-[15px] leading-relaxed text-ink">{mbtiType.description}</p>
       </section>
 
-      <section className="px-6 pt-8">
-        <h2 className="mb-3 text-base font-bold text-gray-900">강점</h2>
-        <ul className="flex flex-col gap-2">
-          {mbtiType.strengths.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-[15px] text-gray-700">
-              <span className="mt-0.5 text-brand-500" aria-hidden="true">✓</span>
+      <section className="border-t border-line px-6 pt-8 mt-8">
+        <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">강점</h2>
+        <ul className="flex flex-col gap-3">
+          {mbtiType.strengths.map((item, i) => (
+            <li key={item} className="flex items-baseline gap-3 text-[15px] text-ink">
+              <span className="font-serif text-sm font-bold text-ink-soft" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               {item}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="px-6 pt-8">
-        <h2 className="mb-3 text-base font-bold text-gray-900">이런 점은 주의해요</h2>
-        <ul className="flex flex-col gap-2">
+      <section className="border-t border-line px-6 pt-8 mt-8">
+        <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">이런 점은 주의해요</h2>
+        <ul className="flex flex-col gap-3">
           {mbtiType.weaknesses.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-[15px] text-gray-700">
-              <span className="mt-0.5 text-gray-400" aria-hidden="true">•</span>
+            <li key={item} className="flex items-baseline gap-3 text-[15px] text-ink">
+              <span className="text-ink-soft" aria-hidden="true">—</span>
               {item}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="px-6 pt-8 pb-4">
-        <h2 className="mb-3 text-base font-bold text-gray-900">어울리는 직업</h2>
+      <section className="border-t border-line px-6 pt-8 mt-8 pb-4">
+        <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">어울리는 직업</h2>
         <div className="flex flex-wrap gap-2">
           {mbtiType.recommendedJobs.map((job) => (
-            <span key={job} className="rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-600">
+            <span key={job} className="border border-ink px-3 py-1.5 text-sm font-medium text-ink">
               {job}
             </span>
           ))}
         </div>
       </section>
 
-      <div className="sticky bottom-0 mt-auto border-t border-gray-100 bg-white/95 px-5 py-4 backdrop-blur">
-        {saveError && <p className="mb-2 text-center text-xs text-red-500">{saveError}</p>}
+      <div className="sticky bottom-0 mt-auto border-t border-ink bg-paper px-5 py-4">
+        {saveError && <p className="mb-2 text-center text-xs text-ink-soft">{saveError}</p>}
         <div className="flex gap-2">
           <button
             type="button"
             onClick={handleSaveImage}
             disabled={saveState === 'saving'}
-            className="flex flex-1 flex-col items-center gap-1 rounded-xl bg-brand-500 py-3 text-sm font-semibold text-white disabled:opacity-70"
+            className="flex flex-1 items-center justify-center gap-1 bg-ink py-3 text-sm font-bold text-paper transition-colors duration-150 hover:bg-accent hover:text-ink disabled:opacity-70"
           >
             {saveState === 'saving' ? '저장 중…' : saveState === 'saved' ? '저장 완료' : '이미지 저장'}
           </button>
           <button
             type="button"
             onClick={handleCopyLink}
-            className="flex flex-1 flex-col items-center gap-1 rounded-xl border border-gray-200 py-3 text-sm font-semibold text-gray-700"
+            className="flex flex-1 items-center justify-center gap-1 border border-ink py-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
           >
             링크 복사
           </button>
@@ -197,7 +196,7 @@ export default function Result() {
             <button
               type="button"
               onClick={handleNativeShare}
-              className="flex flex-1 flex-col items-center gap-1 rounded-xl border border-gray-200 py-3 text-sm font-semibold text-gray-700"
+              className="flex flex-1 items-center justify-center gap-1 border border-ink py-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-ink hover:text-paper"
             >
               공유하기
             </button>
@@ -208,13 +207,13 @@ export default function Result() {
       <Toast message={toast} />
 
       {fallbackImageUrl && (
-        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-black/80 p-6">
-          <img src={fallbackImageUrl} alt={`${mbtiType.code} 결과 카드`} className="w-full max-w-sm rounded-2xl" />
-          <p className="text-sm text-white">이미지를 길게 눌러 저장하세요</p>
+        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-ink/90 p-6">
+          <img src={fallbackImageUrl} alt={`${mbtiType.code} 결과 카드`} className="w-full max-w-sm" />
+          <p className="text-sm text-paper">이미지를 길게 눌러 저장하세요</p>
           <button
             type="button"
             onClick={() => setFallbackImageUrl(null)}
-            className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-gray-900"
+            className="bg-paper px-5 py-2 text-sm font-bold text-ink"
           >
             닫기
           </button>
@@ -222,10 +221,4 @@ export default function Result() {
       )}
     </div>
   )
-}
-
-function gradientStyle(accentColor: string) {
-  return {
-    background: `linear-gradient(135deg, ${accentColor}cc, ${accentColor})`,
-  }
 }

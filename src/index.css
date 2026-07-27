@@ -1,18 +1,18 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard Variable', Pretendard, system-ui,
+    'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Noto Serif KR', 'Noto Serif', serif;
 
-  --color-brand-50: #f2f0fe;
-  --color-brand-100: #e6e3fd;
-  --color-brand-200: #cfc9fb;
-  --color-brand-300: #ada2f6;
-  --color-brand-400: #9086f3;
-  --color-brand-500: #7c6ff0;
-  --color-brand-600: #6152d9;
-  --color-brand-700: #4c3fb0;
-  --color-brand-800: #3a318a;
-  --color-brand-900: #2b2568;
+  /* 잡지 에디토리얼 팔레트: 오프화이트 지면 + 잉크 블랙 + 포인트 옐로우 */
+  --color-paper: #f7f4ec;
+  --color-ink: #16140f;
+  --color-ink-soft: #5c584d;
+  --color-line: #ded8c6;
+  --color-accent: #f2df6e;
+  --color-accent-strong: #e6c927;
 }
 
 :root {
@@ -27,8 +27,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #f5f4fb;
-  color: #1f1b3d;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -47,7 +47,7 @@ button {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -55,62 +55,6 @@ button {
   }
 }
 
-@keyframes exitLeft {
-  from {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateX(-32px);
-    opacity: 0;
-  }
-}
-
-@keyframes exitRight {
-  from {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateX(32px);
-    opacity: 0;
-  }
-}
-
-@keyframes enterFromRight {
-  from {
-    transform: translateX(32px);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes enterFromLeft {
-  from {
-    transform: translateX(-32px);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.anim-exit-left {
-  animation: exitLeft 130ms ease-in forwards;
-}
-
-.anim-exit-right {
-  animation: exitRight 130ms ease-in forwards;
-}
-
-.anim-enter-right {
-  animation: enterFromRight 160ms ease-out forwards;
-}
-
-.anim-enter-left {
-  animation: enterFromLeft 160ms ease-out forwards;
+.anim-fade-in {
+  animation: fadeIn 260ms ease-out forwards;
 }

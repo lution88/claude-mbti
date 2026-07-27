@@ -10,15 +10,17 @@ export default function OptionCard({ text, selected, onClick }: OptionCardProps)
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`flex h-16 w-full items-center justify-between rounded-xl border px-5 text-left text-[15px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${
-        selected
-          ? 'border-brand-500 bg-brand-500 text-white'
-          : 'border-gray-200 bg-white text-gray-700 hover:border-brand-300'
-      }`}
+      className="flex w-full items-center justify-between gap-4 border-b border-line py-5 text-left transition-colors duration-150 hover:bg-ink/[0.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
     >
-      <span>{text}</span>
+      <span
+        className={`box-decoration-clone text-lg font-bold leading-snug text-ink ${
+          selected ? 'bg-accent px-1' : ''
+        }`}
+      >
+        {text}
+      </span>
       {selected && (
-        <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 shrink-0 fill-white">
+        <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 shrink-0 fill-ink">
           <path d="M7.629 13.233 4.396 10l-1.13 1.13 4.363 4.363 8.5-8.5-1.13-1.13z" />
         </svg>
       )}

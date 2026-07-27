@@ -7,8 +7,8 @@ import Stats from './pages/Stats'
 function App() {
   return (
     <HashRouter>
-      <div className="flex min-h-svh w-full justify-center bg-gradient-to-br from-brand-100 via-white to-brand-50">
-        <div className="relative flex w-full max-w-[480px] flex-col bg-white shadow-[0_0_40px_rgba(124,111,240,0.12)]">
+      <div className="flex min-h-svh w-full justify-center bg-paper">
+        <div className="relative flex w-full max-w-[480px] flex-col border-x border-line">
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/test" element={<Test />} />

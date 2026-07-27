@@ -11,7 +11,7 @@ export default function Toast({ message }: ToastProps) {
       aria-live="polite"
     >
       {message && (
-        <div className="rounded-full bg-gray-900/90 px-4 py-2 text-sm text-white shadow-lg">{message}</div>
+        <div className="bg-ink px-4 py-2 text-sm font-medium text-paper shadow-sm">{message}</div>
       )}
     </div>
   )
