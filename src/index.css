@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --color-brand-50: #f2f0fe;
+  --color-brand-100: #e6e3fd;
+  --color-brand-200: #cfc9fb;
+  --color-brand-300: #ada2f6;
+  --color-brand-400: #9086f3;
+  --color-brand-500: #7c6ff0;
+  --color-brand-600: #6152d9;
+  --color-brand-700: #4c3fb0;
+  --color-brand-800: #3a318a;
+  --color-brand-900: #2b2568;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f4fb;
+  color: #1f1b3d;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes exitLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-32px);
+    opacity: 0;
+  }
+}
+
+@keyframes exitRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+}
+
+@keyframes enterFromRight {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes enterFromLeft {
+  from {
+    transform: translateX(-32px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.anim-exit-left {
+  animation: exitLeft 130ms ease-in forwards;
+}
+
+.anim-exit-right {
+  animation: exitRight 130ms ease-in forwards;
+}
+
+.anim-enter-right {
+  animation: enterFromRight 160ms ease-out forwards;
+}
+
+.anim-enter-left {
+  animation: enterFromLeft 160ms ease-out forwards;
+}
