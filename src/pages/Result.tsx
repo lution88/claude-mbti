@@ -31,7 +31,7 @@ export default function Result() {
     )
   }
 
-  const shareUrl = `${window.location.origin}/result/${mbtiType.code.toLowerCase()}`
+  const shareUrl = `${window.location.origin}${import.meta.env.BASE_URL}#/result/${mbtiType.code.toLowerCase()}`
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
 
   const showToast = (message: string) => {
